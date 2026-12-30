@@ -229,8 +229,7 @@ forceinline void reconstruct_expm1_f16m1(vfloat16m1_t th, vfloat16m1_t tl,
     rh = __riscv_vfmadd_vf_f16m1(zl, INV_FACTOR_F16, zh, vl);
     rl = __riscv_vfmadd_vf_f16m1(__riscv_vfsub_vv_f16m1(zh, rh, vl), FACTOR_F16, zl, vl);
 
-#ifndef __FAST_MATH__   
-    rl  = __riscv_vfmerge_vfm_f16m1(rl, ZERO_F16, __riscv_vmflt_vf_f16m1_b16(abs_f16m1(rl, vl), 0x1p0f16, vl), vl);
+#ifndef __FAST_MATH__       rl  = __riscv_vfmerge_vfm_f16m1(rl, ZERO_F16, __riscv_vmflt_vf_f16m1_b16(abs_f16m1(rl, vl), 0x1p0f16, vl), vl);
 #endif
 
     constexpr FLOAT16_T invfactore = INV_FACTOR_F16*0x1p1f16;
@@ -423,8 +422,7 @@ forceinline void reconstruct_expm1_f16m2(vfloat16m2_t th, vfloat16m2_t tl,
     rh = __riscv_vfmadd_vf_f16m2(zl, INV_FACTOR_F16, zh, vl);
     rl = __riscv_vfmadd_vf_f16m2(__riscv_vfsub_vv_f16m2(zh, rh, vl), FACTOR_F16, zl, vl);
 
-#ifndef __FAST_MATH__   
-    rl  = __riscv_vfmerge_vfm_f16m2(rl, ZERO_F16, __riscv_vmflt_vf_f16m2_b8(abs_f16m2(rl, vl), 0x1p0f16, vl), vl);
+#ifndef __FAST_MATH__       rl  = __riscv_vfmerge_vfm_f16m2(rl, ZERO_F16, __riscv_vmflt_vf_f16m2_b8(abs_f16m2(rl, vl), 0x1p0f16, vl), vl);
 #endif
 
     constexpr FLOAT16_T invfactore = INV_FACTOR_F16*0x1p1f16;
@@ -617,8 +615,7 @@ forceinline void reconstruct_expm1_f16m4(vfloat16m4_t th, vfloat16m4_t tl,
     rh = __riscv_vfmadd_vf_f16m4(zl, INV_FACTOR_F16, zh, vl);
     rl = __riscv_vfmadd_vf_f16m4(__riscv_vfsub_vv_f16m4(zh, rh, vl), FACTOR_F16, zl, vl);
 
-#ifndef __FAST_MATH__   
-    rl  = __riscv_vfmerge_vfm_f16m4(rl, ZERO_F16, __riscv_vmflt_vf_f16m4_b4(abs_f16m4(rl, vl), 0x1p0f16, vl), vl);
+#ifndef __FAST_MATH__       rl  = __riscv_vfmerge_vfm_f16m4(rl, ZERO_F16, __riscv_vmflt_vf_f16m4_b4(abs_f16m4(rl, vl), 0x1p0f16, vl), vl);
 #endif
 
     constexpr FLOAT16_T invfactore = INV_FACTOR_F16*0x1p1f16;
